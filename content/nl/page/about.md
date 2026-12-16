@@ -2,12 +2,12 @@
 author: Andy Clifton
 title: Over mij
 date: 2026-10-26
-description: Wie ik ben, wat ik doe bij RawWorks en waarom ik deze blogs en de podcast Azure Adventurer maak.
+description: Wie ik ben, wat ik doe bij RawWorks en waarom ik deze blogs schrijf.
 keywords: ["over mij", "Andy Clifton", "RawWorks", "Azure", "Microsoft Certified Trainer", "Azure Adventurer"]
 type: about
 ---
 
-Hey, ik ben Andy Clifton. Tech Lead bij [RawWorks](https://www.rawworks.nl/), Microsoft Certified Trainer en een van de stemmen achter de podcast Azure Adventurer. Ik help organisaties hun datacenter en Azure als één platform te besturen, met Azure Arc en Azure Local op een stevig CAF fundament. Deze site is de plek waar ik opschrijf wat ik in de praktijk tegenkom, zodat jij het niet zelf hoeft uit te zoeken.
+Hey, ik ben Andy Clifton. Tech Lead bij [RawWorks](https://www.rawworks.nl/) en Microsoft Certified Trainer. Ik help organisaties hun datacenter en Azure als één platform te besturen, met Azure Arc en Azure Local op een stevig CAF fundament. Deze site is de plek waar ik opschrijf wat ik in de praktijk tegenkom, zodat jij het niet zelf hoeft uit te zoeken.
 
 ## Waar ik over schrijf en spreek
 
@@ -31,9 +31,11 @@ Ik spreek graag op meetups en conferenties over hybride Azure en governance. Rec
 
 Als Microsoft Certified Trainer geef ik regelmatig trainingen, van Azure Fundamentals tot verdiepende sessies over Defender, hybride cloud en FinOps. Als ik iets uitleg, wil ik dat je het daarna zelf kunt toepassen, niet alleen dat je het hebt gehoord.
 
-## Azure Adventurer
+## Podcast
 
-In de podcast [Azure Adventurer](https://www.youtube.com/@AzureAdventurer) praat ik over wat er beweegt in het Azure ecosysteem: nieuwe diensten, public previews, en wat die in de praktijk betekenen voor beheerders en architecten. Geen marketingpraat, wel de vragen die je jezelf stelt als je ermee aan de slag moet.
+In de podcast [Azure Adventurer](https://www.youtube.com/@AzureAdventurer) praatte ik over wat er beweegt in het Azure ecosysteem: nieuwe diensten, public previews, en wat die in de praktijk betekenen voor beheerders en architecten. Geen marketingpraat, wel de vragen die je jezelf stelt als je ermee aan de slag moet. De afleveringen zijn nog steeds terug te kijken op YouTube.
+
+Azure Adventurer is inmiddels afgesloten, maar het podcasten gaat door. Er komt een nieuwe podcast aan, met een nieuwe naam. Zodra die live is, lees je het hier.
 
 ## Waarom deze blog
 

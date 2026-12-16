@@ -2,12 +2,12 @@
 author: Andy Clifton
 title: About me
 date: 2026-10-26
-description: Who I am, what I do at RawWorks, and why I write these blogs and host the Azure Adventurer podcast.
+description: Who I am, what I do at RawWorks, and why I write these blogs.
 keywords: ["about me", "Andy Clifton", "RawWorks", "Azure", "Microsoft Certified Trainer", "Azure Adventurer"]
 type: about
 ---
 
-Hey, I'm Andy Clifton. Tech Lead at [RawWorks](https://www.rawworks.nl/), Microsoft Certified Trainer and the voice behind the Azure Adventurer podcast. I help organizations govern their datacenter and Azure as one platform, with Azure Arc and Azure Local on a solid CAF foundation. This site is where I write down what I run into in practice, so you don't have to figure it out yourself.
+Hey, I'm Andy Clifton. Tech Lead at [RawWorks](https://www.rawworks.nl/) and Microsoft Certified Trainer. I help organizations govern their datacenter and Azure as one platform, with Azure Arc and Azure Local on a solid CAF foundation. This site is where I write down what I run into in practice, so you don't have to figure it out yourself.
 
 ## What I write and speak about
 
@@ -31,9 +31,11 @@ I enjoy speaking at meetups and conferences about hybrid Azure and governance. M
 
 As a Microsoft Certified Trainer I regularly deliver trainings, from Azure Fundamentals to in depth sessions on Defender, hybrid cloud and FinOps. When I explain something, I want you to be able to apply it yourself afterwards, not just to have heard it.
 
-## Azure Adventurer
+## Podcast
 
-In the [Azure Adventurer](https://www.youtube.com/@AzureAdventurer) podcast I talk about what is moving in the Azure ecosystem: new services, public previews, and what they mean in practice for administrators and architects. No marketing talk, just the questions you ask yourself when you actually have to work with it.
+In the [Azure Adventurer](https://www.youtube.com/@AzureAdventurer) podcast I talked about what was moving in the Azure ecosystem: new services, public previews, and what they mean in practice for administrators and architects. No marketing talk, just the questions you ask yourself when you actually have to work with it. The episodes can still be watched on YouTube.
+
+Azure Adventurer has now come to an end, but the podcasting continues. A new podcast with a new name is on its way. As soon as it's live, you'll read about it here.
 
 ## Why this blog
 
