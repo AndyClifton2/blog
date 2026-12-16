@@ -16,7 +16,7 @@ DefaultContentLanguageInSubdir = true
     languageCode = "nl-NL"
     [languages.nl.params]
       introTitle = "Hey! Ik ben Andy Clifton"
-      introSubtitle = "Tech Lead bij RawWorks, Microsoft Certified Trainer en host van de podcast Azure Adventurer. Ik schrijf en spreek over hybride Azure: Azure Arc en Azure Local op een stevig CAF fundament."
+      introSubtitle = "Tech Lead bij RawWorks en Microsoft Certified Trainer. Ik schrijf en spreek over hybride Azure: Azure Arc en Azure Local op een stevig CAF fundament."
       introPhoto = "/img/AndyPodium.jpg"
       logo = "/img/bremycloud-logo.svg"
     [[languages.nl.menu.main]]
@@ -35,7 +35,7 @@ DefaultContentLanguageInSubdir = true
     languageCode = "en-US"
     [languages.en.params]
       introTitle = "Hey! I'm Andy Clifton"
-      introSubtitle = "Tech Lead at RawWorks, Microsoft Certified Trainer and host of the Azure Adventurer podcast. I write and speak about hybrid Azure: Azure Arc and Azure Local on a solid CAF foundation."
+      introSubtitle = "Tech Lead at RawWorks and Microsoft Certified Trainer. I write and speak about hybrid Azure: Azure Arc and Azure Local on a solid CAF foundation."
       introPhoto = "/img/AndyPodium.jpg"
       logo = "/img/bremycloud-logo.svg"
     [[languages.en.menu.main]]
