@@ -20,14 +20,14 @@ Die beperking is weg. Sinds Azure Local 2610, waarvan de eerste build op 22 okto
 Als je de gateway aanzet, start Azure een job die de hele instance omzet. Die job doet het volgende:
 
 * Koppelt elke machine en de Azure Arc resource bridge aan de gateway.
-* Configureert de Connected Machine agent, zodat het HTTPS verkeer via de lokale Arc proxy op `localhost:40343` loopt.
+* Configureert de Connected Machine agent, zodat het HTTPS-verkeer via de lokale Arc proxy op `localhost:40343` loopt.
 * Stelt het cluster IP in als proxy voor de resource bridge.
 * Past WinINet, WinHTTP en de lifecycle configuratie van de instance aan.
-* Controleert of de HTTPS tunnel werkt.
+* Controleert of de HTTPS-tunnel werkt.
 
 Bij losse Arc servers koppel je alleen de agent. Hier gaat het hele platform mee, en dat verklaart waarom dit langer op zich liet wachten.
 
-Niet alles gaat door de tunnel. HTTP verkeer wordt niet ondersteund en houdt zijn eigen route. HTTPS naar een adres dat de gateway niet toestaat, valt terug op je enterprise proxy of firewall.
+Niet alles gaat door de tunnel. HTTP-verkeer wordt niet ondersteund en houdt zijn eigen route. HTTPS naar een adres dat de gateway niet toestaat, valt terug op je enterprise proxy of firewall.
 
 ## Wat je vooraf regelt
 
@@ -181,7 +181,7 @@ $gateway = Invoke-AzRestMethod -ResourceGroupName "rg-azl-prd-weu-01" `
 ($gateway.Content | ConvertFrom-Json).properties.gatewayBypass
 ```
 
-Drie dingen om te onthouden. De lijst geldt voor **alles** wat aan die gateway hangt, dus ook voor je andere Arc servers. Wildcards werken niet, je geeft exacte FQDN's op. En bij een wijziging vervang je de hele lijst, dus neem de bestaande waarden altijd mee.
+Let op: De lijst geldt voor **alles** wat aan die gateway hangt, dus ook voor je andere Arc servers. Wildcards werken niet, je geeft exacte FQDN's op. En bij een wijziging vervang je de hele lijst, dus neem de bestaande waarden altijd mee.
 
 ## Valkuilen
 
@@ -195,9 +195,9 @@ Drie dingen om te onthouden. De lijst geldt voor **alles** wat aan die gateway h
 
 ## Conclusie
 
-Voor mij is dit iets waar ik op zat te wachten bij de Arc gateway. Bestaande omgevingen hebben de langste allowlists, maar konden de gateway niet gebruiken.
+Hier zat ik op te wachten bij de Arc gateway. Bestaande omgevingen hebben de langste allowlists, maar konden de gateway niet gebruiken.
 
-Toch zou ik het nu nog niet op een productie instance aanzetten. Het is preview en er is geen weg terug, en die combinatie past slecht bij een platform waar je workloads op draaien. Heb je een test of lab omgeving, begin dan daar.
+Toch zou ik het nu nog niet op een productie instance aanzetten. Het is preview en er is geen weg terug, en die combinatie past slecht bij een platform waar je workloads op draaien.
 
 Mijn advies:
 
