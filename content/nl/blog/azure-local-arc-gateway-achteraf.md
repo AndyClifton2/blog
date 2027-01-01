@@ -1,5 +1,5 @@
 ---
-title: "Arc gateway op een bestaande Azure Local: het kan nu wel"
+title: "Arc gateway op een bestaande Azure Local: het kan nu wel."
 date: 2027-01-01
 author: Andy Clifton
 tags: [Azure, Azure Arc, Azure Local, Hybride cloud, Netwerk]
@@ -7,15 +7,15 @@ thumbnail: "/Images/arcgateway-azurelocal/hero.svg"
 description: "Sinds Azure Local 2610 kun je de Azure Arc gateway ook aanzetten op een instance die al draait (preview). Hoe het werkt, hoe je het controleert, wat je met AKS moet doen en waarom je er goed over na moet denken: uitzetten kan niet."
 ---
 
-# Arc gateway op een bestaande Azure Local: het kan nu wel
 
-## Waarom ik hierop terugkom
+
+## Waarom ik hierop terugkom:
 
 In september schreef ik over de [Azure Arc gateway](/nl/blog/azure-arc-gateway/) en daar zat een vervelende beperking in. Voor Azure Local kon de gateway alleen bij een nieuwe deployment worden ingeschakeld. Had je al een instance draaien, dan had je pech: opnieuw uitrollen of leven met de lange allowlist.
 
 Sinds Azure Local 2610 kun je de gateway ook achteraf aanzetten. De eerste build daarvan kwam op 22 oktober 2026 beschikbaar. Het is nog preview en er zit een addertje onder het gras: **je kunt het niet meer uitzetten**. Ik baseer me in deze blog op de documentatie van Microsoft.
 
-## Wat er precies verandert
+## Wat er precies verandert:
 
 Als je de gateway aanzet, start Azure een job die de hele instance omzet. Die job doet het volgende:
 
@@ -27,9 +27,9 @@ Als je de gateway aanzet, start Azure een job die de hele instance omzet. Die jo
 
 Bij losse Arc servers koppel je alleen de agent. Hier gaat het hele platform mee.
 
-Niet alles gaat door de tunnel. HTTP-verkeer wordt niet ondersteund en houdt zijn eigen route. HTTPS naar een adres dat de gateway niet toestaat, valt terug op je enterprise proxy of firewall.
+Niet alles gaat door de tunnel. HTTP-verkeer wordt niet ondersteund en houdt zijn eigen route. HTTPS naar een adres dat de gateway niet toestaat valt terug op je enterprise proxy of firewall.
 
-## Wat je vooraf regelt
+## Wat je vooraf regelt:
 
 | Onderdeel | Eis |
 | --- | --- |
@@ -44,7 +44,7 @@ Let vooral op de subscription. Staat je gateway centraal in een connectivity sub
 
 Heb je nog geen gateway, dan maak je die aan in de portal of met de Azure CLI.
 
-### Via de portal
+### Via de portal:
 
 1. Ga in de Azure portal naar **Azure Arc** en open in het menu *Additional setup* > **Azure Arc gateway**.
 2. Klik op **Create**.
@@ -65,7 +65,7 @@ Let op de tekst boven de velden. Daar staat dat de gateway niet in dezelfde subs
 
 Onderaan zie je ook *Download a template for automation*. Handig als je de gateway later via Infrastructure as Code wilt uitrollen.
 
-### Via de Azure CLI
+### Via de Azure CLI:
 
 ```bash
 az extension add -n arcgateway
@@ -75,31 +75,31 @@ az arcgateway create --name arcgw-azl-prd-weu-01 \
     --location westeurope
 ```
 
-Het aanmaken duurt ongeveer tien minuten, maar het kan oplopen tot twee uur. Doe dit dus niet pas aan het begin van je onderhoudsvenster.
+Het aanmaken duurt ongeveer tien minuten, maar het kan oplopen tot twee uur. Doe dit dus niet aan het begin van je onderhoudsvenster.
 
-## Hands on: de gateway aanzetten
+## Hands on: de gateway aanzetten:
 
-### Stap 1: open de configuratie
+### Stap 1: open de configuratie.
 
 Ga in de Azure portal naar je Azure Local resource en open *Overview*. Onder **Networking** zie je *Arc Gateway (preview)* met de status *Not configured*. Klik op **Configure**.
 
 ![De Overview pagina van Azure Local met onder Networking de Arc gateway op Not configured](/Images/arcgateway-azurelocal/cluster-overview-arc-gateway-not-configured.png)
 
-### Stap 2: kies je gateway
+### Stap 2: kies je gateway.
 
 Selecteer de bestaande gateway en klik op **Configure**. Dit is het moment waarop je niet meer terug kunt.
 
 ![Het Configure Arc gateway venster waarin je een bestaande gateway selecteert](/Images/arcgateway-azurelocal/select-arc-gateway-resource.png)
 
-### Stap 3: wachten en nergens aankomen
+### Stap 3: wachten en nergens aankomen.
 
-De voortgang volg je onder *Jobs (preview)*. De agents kosten ongeveer een kwartier, en voor een instance met meerdere machines rekent Microsoft op 30 tot 60 minuten. Wijzig in die tijd niets aan je firewall of proxy. Haal je tijdens de job endpoints weg, dan kan hij mislukken en blijft je instance half geconfigureerd achter.
+De voortgang volg je onder *Jobs (preview)*. De agents kosten ongeveer een kwartier en voor een instance met meerdere machines rekent Microsoft op 30 tot 60 minuten. Wijzig in die tijd niets aan je firewall of proxy. Haal je tijdens de job endpoints weg, dan kan hij mislukken en blijft je instance half geconfigureerd achter.
 
 ![De afgeronde job met alle stappen op Success en bovenaan de melding dat je de AKS clusters nog moet bijwerken](/Images/arcgateway-azurelocal/arc-gateway-enablement-job-completed.png)
 
 Zie je die blauwe balk bovenaan? Daarin staat dat je de proxy configuratie van je AKS clusters nog moet bijwerken. Lees daar niet overheen, ik kom er zo op terug.
 
-## Controleren of het werkt
+## Controleren of het werkt:
 
 Is de job groen? Controleer het dan ook op de machines zelf. Draai dit op elke node in een PowerShell sessie als administrator:
 
@@ -131,7 +131,7 @@ Get-ARBProxyConfiguration
 
 Hier hoort bij HTTPS het cluster IP te staan op poort 40343, en niet localhost.
 
-## Vergeet je AKS clusters niet
+## Vergeet je AKS clusters niet:
 
 Bestaande AKS clusters krijgen de nieuwe proxy instellingen **niet** automatisch. De job kan dus helemaal groen zijn terwijl je clusters nog de oude route gebruiken. Haal je daarna de oude firewall regels weg, dan kunnen bijvoorbeeld image pulls stilvallen.
 
@@ -139,7 +139,7 @@ Microsoft raadt aan om de clusters te verwijderen en opnieuw aan te maken. Kan d
 
 De Arc gateway voor AKS op Azure Local is zelf ook nog preview. Voor de infrastructuur en voor Azure Local VM's is de gateway wel GA, alleen het achteraf aanzetten niet.
 
-## De allowlist opruimen
+## De allowlist opruimen:
 
 Nu kun je de firewall opruimen. Doe dat in stappen. Deze adressen moeten sowieso open blijven:
 
@@ -166,7 +166,7 @@ Zo pak je het opruimen aan:
 5. Draai na elke stap `azcmagent check` en bekijk de status van je extensies.
 6. Wordt er iets unhealthy? Zet dan direct de laatst verwijderde regels terug.
 
-## Uitzonderingen met gatewayBypass
+## Uitzonderingen met gatewayBypass:
 
 Wil je bepaald verkeer juist niet door de gateway sturen? Daarvoor is er `gatewayBypass`, ook preview en vanaf 2610. Deze instelling staat op de gateway resource in Azure, niet op de machines. Je bekijkt hem zo:
 
@@ -183,7 +183,7 @@ $gateway = Invoke-AzRestMethod -ResourceGroupName "rg-azl-prd-weu-01" `
 
 Let op: De lijst geldt voor **alles** wat aan die gateway hangt, dus ook voor je andere Arc servers. Wildcards werken niet, je geeft exacte FQDN's op. En bij een wijziging vervang je de hele lijst, dus neem de bestaande waarden altijd mee.
 
-## Valkuilen
+## Valkuilen:
 
 **Group Policy.** Zet een GPO de WinINet of WinHTTP instellingen terug, dan mislukt de job. Pauzeer die policy voordat je het opnieuw probeert.
 
@@ -191,7 +191,7 @@ Let op: De lijst geldt voor **alles** wat aan die gateway hangt, dus ook voor je
 
 **Geen onderhoudsvenster plannen.** De documentatie van deze functie zegt niets over reboots of downtime. Dat betekent niet dat het er niet is, dus plan gewoon een venster.
 
-## Conclusie
+## Conclusie:
 
 Hier zat ik op te wachten bij de Arc gateway. Bestaande omgevingen hebben de langste allowlists, maar konden de gateway niet gebruiken.
 
