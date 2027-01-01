@@ -9,13 +9,13 @@ description: "Sinds Azure Local 2610 kun je de Azure Arc gateway ook aanzetten o
 
 # Arc gateway op een bestaande Azure Local: het kan nu wel
 
-## Waarom ik hierop terugkom:
+## Waarom ik hierop terugkom
 
 In september schreef ik over de [Azure Arc gateway](/nl/blog/azure-arc-gateway/) en daar zat een vervelende beperking in. Voor Azure Local kon de gateway alleen bij een nieuwe deployment worden ingeschakeld. Had je al een instance draaien, dan had je pech: opnieuw uitrollen of leven met de lange allowlist.
 
 Die beperking is weg. Sinds Azure Local 2610, waarvan de eerste build op 22 oktober 2026 beschikbaar kwam, kun je de gateway ook achteraf aanzetten. Het is nog preview en er zit een addertje onder het gras: **je kunt het niet meer uitzetten**. In deze blog leg ik uit hoe het werkt, wat je vooraf regelt en waar het mis kan gaan. Ik baseer me daarbij op de documentatie van Microsoft.
 
-## Wat er precies verandert:
+## Wat er precies verandert
 
 Als je de gateway aanzet, start Azure een job die de hele instance omzet. Die job doet het volgende:
 
@@ -29,7 +29,7 @@ Bij losse Arc servers koppel je alleen de agent. Hier gaat het hele platform mee
 
 Niet alles gaat door de tunnel. HTTP verkeer wordt niet ondersteund en houdt zijn eigen route. HTTPS naar een adres dat de gateway niet toestaat, valt terug op je enterprise proxy of firewall.
 
-## Wat je vooraf regelt:
+## Wat je vooraf regelt
 
 | Onderdeel | Eis |
 | --- | --- |
@@ -99,7 +99,7 @@ De voortgang volg je onder *Jobs (preview)*. De agents kosten ongeveer een kwart
 
 Zie je die blauwe balk bovenaan? Daarin staat dat je de proxy configuratie van je AKS clusters nog moet bijwerken. Lees daar niet overheen, ik kom er zo op terug.
 
-## Controleren of het werkt:
+## Controleren of het werkt
 
 Een groene job is een goed begin, maar controleer het ook op de machines zelf. Draai dit op elke node in een PowerShell sessie als administrator:
 
@@ -131,7 +131,7 @@ Get-ARBProxyConfiguration
 
 Hier hoort bij HTTPS het cluster IP te staan op poort 40343, en niet localhost.
 
-## Vergeet je AKS clusters niet:
+## Vergeet je AKS clusters niet
 
 Bestaande AKS clusters krijgen de nieuwe proxy instellingen **niet** automatisch. De job kan dus helemaal groen zijn terwijl je clusters nog de oude route gebruiken. Haal je daarna de oude firewall regels weg, dan kunnen bijvoorbeeld image pulls stilvallen.
 
@@ -139,7 +139,7 @@ Microsoft raadt aan om de clusters te verwijderen en opnieuw aan te maken. Kan d
 
 Nog iets om mee te wegen: de Arc gateway voor AKS op Azure Local is zelf ook nog preview. Voor de infrastructuur en voor Azure Local VM's is de gateway wel GA, alleen het achteraf aanzetten niet.
 
-## De allowlist opruimen:
+## De allowlist opruimen
 
 Hier doe je het uiteindelijk voor, maar doe het rustig aan. Deze adressen moeten sowieso open blijven:
 
@@ -166,7 +166,7 @@ Zo pak je het opruimen aan:
 5. Draai na elke stap `azcmagent check` en bekijk de status van je extensies.
 6. Wordt er iets unhealthy? Zet dan direct de laatst verwijderde regels terug.
 
-## Uitzonderingen met gatewayBypass:
+## Uitzonderingen met gatewayBypass
 
 Wil je bepaald verkeer juist niet door de gateway sturen? Daarvoor is er `gatewayBypass`, ook preview en vanaf 2610. Deze instelling staat op de gateway resource in Azure, niet op de machines. Je bekijkt hem zo:
 
@@ -183,7 +183,7 @@ $gateway = Invoke-AzRestMethod -ResourceGroupName "rg-azl-prd-weu-01" `
 
 Drie dingen om te onthouden. De lijst geldt voor **alles** wat aan die gateway hangt, dus ook voor je andere Arc servers. Wildcards werken niet, je geeft exacte FQDN's op. En bij een wijziging vervang je de hele lijst, dus neem de bestaande waarden altijd mee.
 
-## Valkuilen:
+## Valkuilen
 
 **Denken dat je terug kunt.** In deze preview kun je de gateway niet uitschakelen. Een rollback van je firewall regels kan wel, een rollback van de gateway zelf niet.
 
@@ -193,7 +193,7 @@ Drie dingen om te onthouden. De lijst geldt voor **alles** wat aan die gateway h
 
 **Geen onderhoudsvenster plannen.** De documentatie van deze functie zegt niets over reboots of downtime. Dat betekent niet dat het er niet is, dus plan gewoon een venster.
 
-## Conclusie:
+## Conclusie
 
 Voor mij is dit iets waar ik op zat te wachten bij de Arc gateway. Bestaande omgevingen hebben de langste allowlists, maar konden de gateway niet gebruiken.
 
