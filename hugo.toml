@@ -99,26 +99,14 @@ DefaultContentLanguageInSubdir = true
 
 # Comments system
 [params.comments]
-  # Supports disqus, giscus and utterances
-  # Check hugo docs for setting up disqus
+  # Reacties via giscus (GitHub Discussions), zie layouts/partials/comments.html
+  # Zonder categoryid worden er geen reacties getoond
+  # Uitzetten voor een losse blog: comments: false in de front matter
   system = "giscus"
-
-  # Options for giscus, exclude hyphens
-  repo = ""
-  repoid = ""
-  category = ""
-  categoryid = ""
-  mapping = ""
-  strict = ""
-  reactionsenabled = ""
-  emitmetadata = ""
-  inputposition = ""
-  theme = ""
-
-  # Options for utterances, exclude hyphens
-  # repo = ""
-  # issueterm = ""
-  # theme = ""
+  repo = "AndyClifton2/blog"
+  repoid = "R_kgDOLvdd4g"
+  category = "Announcements"
+  categoryid = "DIC_kwDOLvdd4s4DO6xd"
 
 [params.homepage.social]
   # Global params common for both languages

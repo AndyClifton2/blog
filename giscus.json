@@ -1,0 +1,10 @@
+{
+  "origins": [
+    "https://www.bremycloud.com",
+    "https://bremycloud.com"
+  ],
+  "originsRegex": [
+    "http://localhost:[0-9]+"
+  ],
+  "defaultCommentOrder": "oldest"
+}

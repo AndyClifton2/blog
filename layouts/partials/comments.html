@@ -1,0 +1,43 @@
+{{/* Giscus comments below every blog post. Renders only when repoid and categoryid are set in hugo.toml. */}}
+{{ $c := .Site.Params.comments }}
+{{ if and (eq $c.system "giscus") (eq .Section "blog") $c.repo $c.repoid $c.categoryid (ne .Params.comments false) }}
+{{ $nl := eq .Site.Language.Lang "nl" }}
+<section id="comments" style="margin-top:4rem">
+  <h2>{{ if $nl }}Reacties{{ else }}Comments{{ end }}</h2>
+  <p>{{ if $nl }}Vraag, aanvulling of eigen ervaring? Laat het hieronder weten. Je logt in met een GitHub account.{{ else }}Question, addition or your own experience? Let me know below. You sign in with a GitHub account.{{ end }}</p>
+  <div class="giscus"></div>
+</section>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const root = document.documentElement;
+    const theme = () => root.classList.contains('dark') ? 'dark_dimmed' : 'light';
+    const s = document.createElement('script');
+    s.src = 'https://giscus.app/client.js';
+    s.async = true;
+    s.crossOrigin = 'anonymous';
+    // The Dutch and English version share one thread: both use the same file name as term.
+    Object.entries({
+      repo: {{ $c.repo }},
+      repoId: {{ $c.repoid }},
+      category: {{ $c.category }},
+      categoryId: {{ $c.categoryid }},
+      mapping: 'specific',
+      term: {{ .File.ContentBaseName | urlize }},
+      strict: '1',
+      reactionsEnabled: '1',
+      emitMetadata: '0',
+      inputPosition: 'top',
+      theme: theme(),
+      lang: {{ .Site.Language.Lang }},
+      loading: 'lazy'
+    }).forEach(([k, v]) => { s.dataset[k] = v; });
+    document.querySelector('#comments .giscus').after(s);
+
+    // Follow the dark mode toggle of the site.
+    new MutationObserver(function () {
+      const frame = document.querySelector('iframe.giscus-frame');
+      if (frame) frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme() } } }, 'https://giscus.app');
+    }).observe(root, { attributes: true, attributeFilter: ['class'] });
+  });
+</script>
+{{ end }}
