@@ -195,7 +195,7 @@ Let op: De lijst geldt voor **alles** wat aan die gateway hangt, dus ook voor je
 
 Hier zat ik op te wachten bij de Arc gateway. Bestaande omgevingen hebben de langste allowlists, maar konden de gateway niet gebruiken.
 
-Toch zou ik het nu nog niet op een productie instance aanzetten. Het is preview en je kunt niet terug. Dat risico zou ik in productie niet nemen.
+Toch zou ik het nog niet in productie aanzetten. Het is preview en je kunt niet terug.
 
 Mijn advies:
 
