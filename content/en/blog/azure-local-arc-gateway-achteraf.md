@@ -42,7 +42,30 @@ Not everything goes through the tunnel. HTTP traffic is not supported and keeps 
 
 Pay particular attention to the subscription. If your gateway sits centrally in a connectivity subscription and Azure Local has its own subscription, the gateway won't show up in the list. You then need a gateway in the Azure Local subscription.
 
-If you don't have a gateway yet, create one like this:
+If you don't have a gateway yet, create one in the portal or with the Azure CLI.
+
+### Using the portal
+
+1. In the Azure portal, go to **Azure Arc** and open *Additional setup* > **Azure Arc gateway** in the menu.
+2. Click **Create**.
+
+![The Azure Arc gateway overview in the portal with the Create button at the top left](/Images/arcgateway-azurelocal/portal-create-gateway-start.png)
+
+3. Under *Subscription*, choose the subscription your Azure Local instance is in and select a resource group.
+4. Enter a name, for example `arcgw-azl-prd-weu-01`, and choose the location.
+
+![The Basics tab with the Subscription, Resource group, Name and Location fields](/Images/arcgateway-azurelocal/portal-create-gateway-basics.png)
+
+Note the text above the fields. It says the gateway doesn't need to be in the same subscription as your Arc resources. That is true for regular Arc servers, but for Azure Local it does have to be the same subscription.
+
+5. Add your tags on the *Tags* tab if you use them.
+6. Check everything under *Review + create* and click **Create**.
+
+![The Review + create tab with the summary and the Create button](/Images/arcgateway-azurelocal/portal-create-gateway-review.png)
+
+At the bottom you'll also see *Download a template for automation*. Handy if you want to roll out the gateway with Infrastructure as Code later.
+
+### Using the Azure CLI
 
 ```bash
 az extension add -n arcgateway
@@ -52,7 +75,7 @@ az arcgateway create --name arcgw-azl-prd-weu-01 \
     --location westeurope
 ```
 
-This takes about ten minutes, but it can run up to two hours. So don't leave it until the start of your maintenance window.
+Creating the gateway takes about ten minutes, but it can run up to two hours. So don't leave it until the start of your maintenance window.
 
 ## Hands on: enabling the gateway
 
@@ -184,11 +207,3 @@ My advice:
 4. Test it in a lab and wait for GA before production.
 
 Rolling out a new Azure Local? Then enable the gateway right at deployment. That is GA and saves you this whole process.
-
-## Sources:
-
-* [Enable Azure Arc gateway after deployment on Azure Local (preview)](https://learn.microsoft.com/en-us/azure/azure-local/manage/enable-arc-gateway-after-deployment?view=azloc-2611), Microsoft Learn (also the source of the screenshots)
-* [Overview of Azure Arc gateway for Azure Local](https://learn.microsoft.com/en-us/azure/azure-local/deploy/deployment-azure-arc-gateway-overview?view=azloc-2611), Microsoft Learn
-* [Update proxy settings on Azure Local](https://learn.microsoft.com/en-us/azure/azure-local/manage/update-proxy-settings?view=azloc-2611), Microsoft Learn
-* [What's new in Azure Local](https://learn.microsoft.com/en-us/azure/azure-local/whats-new?view=azloc-2611), Microsoft Learn
-* [Azure Local release information](https://learn.microsoft.com/en-us/azure/azure-local/release-information-23h2?view=azloc-2611), Microsoft Learn

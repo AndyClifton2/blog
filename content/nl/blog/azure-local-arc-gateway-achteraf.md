@@ -42,7 +42,30 @@ Niet alles gaat door de tunnel. HTTP verkeer wordt niet ondersteund en houdt zij
 
 Let vooral op de subscription. Staat je gateway centraal in een connectivity subscription en Azure Local in een eigen subscription, dan verschijnt hij niet in de lijst. Je hebt dan een gateway nodig in de subscription van Azure Local.
 
-Heb je nog geen gateway, dan maak je die zo aan:
+Heb je nog geen gateway, dan maak je die aan in de portal of met de Azure CLI.
+
+### Via de portal
+
+1. Ga in de Azure portal naar **Azure Arc** en open in het menu *Additional setup* > **Azure Arc gateway**.
+2. Klik op **Create**.
+
+![Het overzicht van Azure Arc gateways in de portal met linksboven de knop Create](/Images/arcgateway-azurelocal/portal-create-gateway-start.png)
+
+3. Kies bij *Subscription* de subscription waar je Azure Local instance in staat en selecteer een resource group.
+4. Vul een naam in, bijvoorbeeld `arcgw-azl-prd-weu-01`, en kies de locatie.
+
+![Het tabblad Basics met de velden Subscription, Resource group, Name en Location](/Images/arcgateway-azurelocal/portal-create-gateway-basics.png)
+
+Let op de tekst boven de velden. Daar staat dat de gateway niet in dezelfde subscription hoeft te staan als je Arc resources. Voor gewone Arc servers klopt dat, maar voor Azure Local moet het dus wel dezelfde subscription zijn.
+
+5. Voeg op het tabblad *Tags* eventueel je tags toe.
+6. Controleer alles bij *Review + create* en klik op **Create**.
+
+![Het tabblad Review + create met de samenvatting en de knop Create](/Images/arcgateway-azurelocal/portal-create-gateway-review.png)
+
+Onderaan zie je ook *Download a template for automation*. Handig als je de gateway later via Infrastructure as Code wilt uitrollen.
+
+### Via de Azure CLI
 
 ```bash
 az extension add -n arcgateway
@@ -52,7 +75,7 @@ az arcgateway create --name arcgw-azl-prd-weu-01 \
     --location westeurope
 ```
 
-Dat duurt ongeveer tien minuten, maar het kan oplopen tot twee uur. Doe dit dus niet pas aan het begin van je onderhoudsvenster.
+Het aanmaken duurt ongeveer tien minuten, maar het kan oplopen tot twee uur. Doe dit dus niet pas aan het begin van je onderhoudsvenster.
 
 ## Hands on: de gateway aanzetten
 
@@ -184,11 +207,3 @@ Mijn advies:
 4. Test het in een lab en wacht voor productie op GA.
 
 Rol je een nieuwe Azure Local uit? Zet de gateway dan meteen bij de deployment aan. Dat is GA en scheelt je dit hele traject.
-
-## Bronnen:
-
-* [Enable Azure Arc gateway after deployment on Azure Local (preview)](https://learn.microsoft.com/en-us/azure/azure-local/manage/enable-arc-gateway-after-deployment?view=azloc-2611), Microsoft Learn (ook de bron van de screenshots)
-* [Overview of Azure Arc gateway for Azure Local](https://learn.microsoft.com/en-us/azure/azure-local/deploy/deployment-azure-arc-gateway-overview?view=azloc-2611), Microsoft Learn
-* [Update proxy settings on Azure Local](https://learn.microsoft.com/en-us/azure/azure-local/manage/update-proxy-settings?view=azloc-2611), Microsoft Learn
-* [What's new in Azure Local](https://learn.microsoft.com/en-us/azure/azure-local/whats-new?view=azloc-2611), Microsoft Learn
-* [Azure Local release information](https://learn.microsoft.com/en-us/azure/azure-local/release-information-23h2?view=azloc-2611), Microsoft Learn
