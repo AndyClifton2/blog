@@ -19,11 +19,11 @@ Die beperking is weg. Sinds Azure Local 2610, waarvan de eerste build op 22 okto
 
 Als je de gateway aanzet, start Azure een job die de hele instance omzet. Die job doet het volgende:
 
-* Hij koppelt elke machine en de Azure Arc resource bridge aan de gateway.
-* Hij configureert de Connected Machine agent, zodat het HTTPS verkeer via de lokale Arc proxy op `localhost:40343` loopt.
-* Hij stelt het cluster IP in als proxy voor de resource bridge.
-* Hij past WinINet, WinHTTP en de lifecycle configuratie van de instance aan.
-* Hij controleert of de HTTPS tunnel werkt.
+* Koppelt elke machine en de Azure Arc resource bridge aan de gateway.
+* Configureert de Connected Machine agent, zodat het HTTPS verkeer via de lokale Arc proxy op `localhost:40343` loopt.
+* Stelt het cluster IP in als proxy voor de resource bridge.
+* Past WinINet, WinHTTP en de lifecycle configuratie van de instance aan.
+* Controleert of de HTTPS tunnel werkt.
 
 Bij losse Arc servers koppel je alleen de agent. Hier gaat het hele platform mee, en dat verklaart waarom dit langer op zich liet wachten.
 
@@ -191,11 +191,11 @@ Drie dingen om te onthouden. De lijst geldt voor **alles** wat aan die gateway h
 
 **TLS inspectie.** Net als bij gewone Arc servers werkt de gateway niet met een proxy die TLS openbreekt. Regel de uitzondering vooraf.
 
-**Geen onderhoudsvenster plannen.** De documentatie van deze functie zegt niets over reboots of downtime. Dat is iets anders dan de belofte dat het er niet is, dus plan gewoon een venster.
+**Geen onderhoudsvenster plannen.** De documentatie van deze functie zegt niets over reboots of downtime. Dat betekent niet dat het er niet is, dus plan gewoon een venster.
 
 ## Conclusie:
 
-Voor mij is dit het ontbrekende puzzelstuk van de Arc gateway. Juist bestaande omgevingen hebben de langste allowlists, en juist die vielen buiten de boot.
+Voor mij is dit iets waar ik op zat te wachten bij de Arc gateway. Bestaande omgevingen hebben de langste allowlists, maar konden de gateway niet gebruiken.
 
 Toch zou ik het nu nog niet op een productie instance aanzetten. Het is preview en er is geen weg terug, en die combinatie past slecht bij een platform waar je workloads op draaien. Heb je een test of lab omgeving, begin dan daar.
 
