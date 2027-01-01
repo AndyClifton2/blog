@@ -50,7 +50,7 @@ De Arc gateway is niet nieuw; de public preview dateert al van eind 2024. Wat we
 
 De bypass list is voor mij de belangrijkste toevoeging. In de eerste GA versie was het alles of niets: zat een server aan de gateway, dan ging al het Arc verkeer erdoorheen, en de klassieke `proxy.bypass` instelling van de agent werkte niet meer. Dat was lastig voor organisaties die bepaalde diensten juist bewust via hun eigen proxy willen laten lopen, bijvoorbeeld omdat daar logging of DLP op zit, of omdat een endpoint intern via een private endpoint wordt aangeboden. Sinds agent 1.64 kun je die uitzonderingen benoemen. Verderop kom ik daar op terug.
 
-Voor Azure Local geldt één belangrijke beperking die je vooraf moet weten: de gateway kan alleen bij een nieuwe deployment (versie 2506 of hoger) worden ingeschakeld. Een bestaande Azure Local instance achteraf op de gateway zetten wordt niet ondersteund. Voor servers en Kubernetes clusters kan dat wel.
+**Update januari 2027:** toen ik deze blog schreef kon de gateway bij Azure Local alleen bij een nieuwe deployment (versie 2506 of hoger) worden ingeschakeld. Sinds versie 2610 kan het ook op een bestaande instance, in preview. Let op: je kunt hem daarna niet meer uitzetten. Hoe het werkt lees je in [Arc gateway op een bestaande Azure Local](/nl/blog/azure-local-arc-gateway-achteraf/). Voor servers en Kubernetes clusters kan het ook achteraf.
 
 ## Hands on: gateway aanmaken en servers koppelen
 
@@ -199,7 +199,7 @@ Terugdraaien kan altijd. Zet `azcmagent config set connection.type direct` op de
 
 **Verwachten dat Defender en Update Manager "gratis" meegaan.** Beide hebben hun eigen endpointvereisten die buiten de gateway vallen. Wie de gateway verkoopt als "daarna hoeft er niets meer open", krijgt dat gesprek met het netwerkteam alsnog.
 
-**Azure Local achteraf.** Voor bestaande Azure Local instances is de gateway geen optie; alleen nieuwe deployments vanaf versie 2506 ondersteunen hem. Neem dit mee in de planning als je Azure Local en Arc servers samen in één netwerkontwerp wilt onderbrengen. Het aanmaken van de gateway resource kan bij Azure Local bovendien tot twee uur duren.
+**Azure Local achteraf.** Bij nieuwe deployments vanaf versie 2506 is de gateway GA. Op een bestaande instance kan het pas vanaf versie 2610, in preview en [zonder weg terug](/nl/blog/azure-local-arc-gateway-achteraf/). Neem dit mee in de planning als je Azure Local en Arc servers samen in één netwerkontwerp wilt onderbrengen. Het aanmaken van de gateway resource kan bij Azure Local bovendien tot twee uur duren.
 
 **Oude agents.** Onder 1.51 moet je `connection.type` handmatig zetten, en onder 1.64 is er geen bypass list. Combineer de gateway uitrol daarom met een agent upgrade ronde. Alles ouder dan een jaar valt sowieso buiten support.
 
@@ -207,7 +207,7 @@ Terugdraaien kan altijd. Zet `azcmagent config set connection.type direct` op de
 
 De Arc gateway lost het probleem op dat hybride cloud trajecten het vaakst vertraagt: niet de techniek, maar de allowlist. Van tientallen endpoints naar zeven, met één gateway URL die al het Arc verkeer draagt, is een verschil dat netwerkteams direct begrijpen. Nu de gateway GA is voor servers, Kubernetes en Azure Local, en met de bypass list de scherpe randjes van de eerste versie zijn weggehaald, is er weinig reden om nieuwe Arc uitrollen nog zonder gateway te doen.
 
-Wat het niet is, is een toverstaf. Defender, Update Manager en Azure Monitor Agent houden hun eigen endpoints, TLS inspectie op de gateway URL is een harde no go, en Azure Local kan alleen bij een nieuwe deployment mee. Wie die grenzen vooraf benoemt, houdt het gesprek met het netwerkteam eerlijk en voorkomt dat de gateway later als "werkt toch niet helemaal" te boek staat.
+Wat het niet is, is een toverstaf. Defender, Update Manager en Azure Monitor Agent houden hun eigen endpoints, TLS inspectie op de gateway URL is een harde no go, en een bestaande Azure Local kan alleen nog in preview mee. Wie die grenzen vooraf benoemt, houdt het gesprek met het netwerkteam eerlijk en voorkomt dat de gateway later als "werkt toch niet helemaal" te boek staat.
 
 Mijn advies voor organisaties die al Arc draaien: maak de gateway aan, koppel in batches, kijk een paar dagen mee in de logs en ruim dan pas op. Voor nieuwe uitrollen: begin er direct mee en neem de zeven basisendpoints plus de extensie endpoints als één pakket mee in de change.
 

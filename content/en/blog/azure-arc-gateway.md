@@ -50,7 +50,7 @@ The Arc gateway is not new; the public preview dates back to late 2024. What is 
 
 For me, the bypass list is the most important addition. In the first GA version it was all or nothing: if a server was associated with the gateway, all Arc traffic went through it, and the agent's classic `proxy.bypass` setting no longer worked. That was awkward for organisations that deliberately want certain services to go through their own proxy, for example because logging or DLP is applied there, or because an endpoint is served internally through a private endpoint. Since agent 1.64 you can name those exceptions. I will come back to that further on.
 
-For Azure Local there is one important limitation you need to know up front: the gateway can only be enabled on a new deployment (version 2506 or higher). Putting an existing Azure Local instance on the gateway afterwards is not supported. For servers and Kubernetes clusters it is.
+**Update January 2027:** when I wrote this blog, the gateway could only be enabled for Azure Local on a new deployment (version 2506 or higher). Since version 2610 you can also enable it on an existing instance, in preview. Be aware that you can't turn it off again afterwards. Read how it works in [Arc gateway on an existing Azure Local](/en/blog/azure-local-arc-gateway-achteraf/). For servers and Kubernetes clusters you can also do it afterwards.
 
 ## Hands on: creating a gateway and associating servers
 
@@ -199,7 +199,7 @@ You can always roll back. Run `azcmagent config set connection.type direct` on t
 
 **Expecting Defender and Update Manager to come along "for free".** Both have their own endpoint requirements that fall outside the gateway. If you sell the gateway as "nothing else needs to be opened after this", you will still end up having that conversation with the network team.
 
-**Azure Local afterwards.** For existing Azure Local instances the gateway is not an option; only new deployments from version 2506 onwards support it. Take this into account in your planning if you want to combine Azure Local and Arc servers in a single network design. Creating the gateway resource for Azure Local can also take up to two hours.
+**Azure Local afterwards.** For new deployments from version 2506 onwards the gateway is GA. On an existing instance it requires version 2610 or later, in preview and [with no way back](/en/blog/azure-local-arc-gateway-achteraf/). Take this into account in your planning if you want to combine Azure Local and Arc servers in a single network design. Creating the gateway resource for Azure Local can also take up to two hours.
 
 **Old agents.** Below 1.51 you have to set `connection.type` manually, and below 1.64 there is no bypass list. So combine the gateway rollout with an agent upgrade round. Anything older than a year is out of support anyway.
 
@@ -207,7 +207,7 @@ You can always roll back. Run `azcmagent config set connection.type direct` on t
 
 The Arc gateway solves the problem that most often delays hybrid cloud projects: not the technology, but the allowlist. Going from dozens of endpoints to seven, with a single gateway URL that carries all Arc traffic, is a difference that network teams understand immediately. Now that the gateway is GA for servers, Kubernetes and Azure Local, and the bypass list has smoothed out the rough edges of the first version, there is little reason to do new Arc rollouts without the gateway.
 
-What it is not, is a magic wand. Defender, Update Manager and Azure Monitor Agent keep their own endpoints, TLS inspection on the gateway URL is a hard no go, and Azure Local can only join on a new deployment. If you name those limits up front, you keep the conversation with the network team honest and avoid the gateway later being labelled as "doesn't quite work after all".
+What it is not, is a magic wand. Defender, Update Manager and Azure Monitor Agent keep their own endpoints, TLS inspection on the gateway URL is a hard no go, and an existing Azure Local can only join in preview. If you name those limits up front, you keep the conversation with the network team honest and avoid the gateway later being labelled as "doesn't quite work after all".
 
 My advice for organisations already running Arc: create the gateway, associate in batches, watch the logs for a few days and only then clean up. For new rollouts: start with it right away and include the seven base endpoints plus the extension endpoints as a single package in the change.
 
