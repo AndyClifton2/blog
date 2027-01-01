@@ -9,27 +9,27 @@ description: "Since Azure Local 2610 you can also enable the Azure Arc gateway o
 
 # Arc gateway on an existing Azure Local: now you can
 
-## Why I'm coming back to this:
+## Why I'm coming back to this
 
 In September I wrote about the [Azure Arc gateway](/en/blog/azure-arc-gateway/), and it had an annoying limitation. For Azure Local, the gateway could only be enabled during a new deployment. If you already had an instance running you were out of luck: redeploy, or live with the long allowlist.
 
-That limitation is gone. Since Azure Local 2610, whose first build became available on 22 October 2026, you can enable the gateway afterwards as well. It is still in preview and there is a catch: **you can't turn it off again**. In this blog I explain how it works, what to arrange beforehand and where it can go wrong. I'm basing this on Microsoft's documentation.
+Since Azure Local 2610 you can enable the gateway afterwards as well. Its first build became available on 22 October 2026. It is still in preview and there is a catch: **you can't turn it off again**. This blog is based on Microsoft's documentation.
 
-## What exactly changes:
+## What exactly changes
 
 When you enable the gateway, Azure starts a job that converts the whole instance. That job does the following:
 
-* It associates every machine and the Azure Arc resource bridge with the gateway.
-* It configures the Connected Machine agent, so HTTPS traffic goes through the local Arc proxy on `localhost:40343`.
-* It sets the cluster IP as the proxy for the resource bridge.
-* It updates WinINet, WinHTTP and the lifecycle configuration of the instance.
-* It validates that the HTTPS tunnel works.
+* Associates every machine and the Azure Arc resource bridge with the gateway.
+* Configures the Connected Machine agent, so HTTPS traffic goes through the local Arc proxy on `localhost:40343`.
+* Sets the cluster IP as the proxy for the resource bridge.
+* Updates WinINet, WinHTTP and the lifecycle configuration of the instance.
+* Validates that the HTTPS tunnel works.
 
-With individual Arc servers you only connect the agent. Here the whole platform comes along, which explains why this took longer to arrive.
+With individual Arc servers you only connect the agent. Here the whole platform comes along.
 
 Not everything goes through the tunnel. HTTP traffic is not supported and keeps its own route. HTTPS to an address the gateway doesn't allow falls back to your enterprise proxy or firewall.
 
-## What to arrange beforehand:
+## What to arrange beforehand
 
 | Item | Requirement |
 | --- | --- |
@@ -99,9 +99,9 @@ You can follow the progress under *Jobs (preview)*. The agents take about fiftee
 
 See that blue bar at the top? It says you still need to update the proxy configuration of your AKS clusters. Don't skip over it, I'll get to that in a moment.
 
-## Checking that it works:
+## Checking that it works
 
-A green job is a good start, but check the machines themselves as well. Run this on every node in an elevated PowerShell session:
+Is the job green? Then check the machines themselves as well. Run this on every node in an elevated PowerShell session:
 
 ```powershell
 azcmagent show
@@ -131,17 +131,17 @@ Get-ARBProxyConfiguration
 
 Here HTTPS should show the cluster IP on port 40343, not localhost.
 
-## Don't forget your AKS clusters:
+## Don't forget your AKS clusters
 
 Existing AKS clusters do **not** receive the new proxy settings automatically. So the job can be completely green while your clusters still use the old route. If you then remove the old firewall rules, image pulls for example can stop working.
 
 Microsoft recommends deleting and recreating the clusters. If that isn't possible, there is a workaround in which you scale up the node pool, mark the old nodes for deletion and scale back down. It only updates the worker nodes: the control plane keeps the old proxy configuration. So test this outside production first.
 
-One more thing to consider: the Arc gateway for AKS on Azure Local is itself still in preview. For the infrastructure and for Azure Local VMs the gateway is GA; only enabling it afterwards is not.
+The Arc gateway for AKS on Azure Local is itself still in preview. For the infrastructure and for Azure Local VMs the gateway is GA; only enabling it afterwards is not.
 
-## Cleaning up the allowlist:
+## Cleaning up the allowlist
 
-This is what you're doing it for in the end, but take it slowly. These addresses have to stay open in any case:
+Now you can clean up the firewall. Do it in stages. These addresses have to stay open in any case:
 
 | Endpoint | Purpose |
 | --- | --- |
@@ -155,7 +155,7 @@ This is what you're doing it for in the end, but take it slowly. These addresses
 | `<storageaccount>.blob.core.windows.net` | Cloud witness |
 | CRL and OCSP addresses | Certificate validation, over HTTP |
 
-The portal says "only 7 endpoints required", but for Azure Local the list is longer. Bring that up in the conversation with your network team.
+The portal says "only 7 endpoints required", but for Azure Local there are more. So give your network team this list.
 
 This is how to approach the cleanup:
 
@@ -166,7 +166,7 @@ This is how to approach the cleanup:
 5. After each stage, run `azcmagent check` and review the status of your extensions.
 6. Does something become unhealthy? Restore the most recently removed rules immediately.
 
-## Exceptions with gatewayBypass:
+## Exceptions with gatewayBypass
 
 Do you want to keep certain traffic out of the gateway? That's what `gatewayBypass` is for, also in preview and available from 2610. This setting lives on the gateway resource in Azure, not on the machines. You view it like this:
 
@@ -181,23 +181,21 @@ $gateway = Invoke-AzRestMethod -ResourceGroupName "rg-azl-prd-weu-01" `
 ($gateway.Content | ConvertFrom-Json).properties.gatewayBypass
 ```
 
-Three things to remember. The list applies to **everything** attached to that gateway, so to your other Arc servers too. Wildcards don't work, you specify exact FQDNs. And a change replaces the entire list, so always include the existing values.
+Note: the list applies to **everything** attached to that gateway, so to your other Arc servers too. Wildcards don't work, you specify exact FQDNs. And a change replaces the entire list, so always include the existing values.
 
-## Pitfalls:
-
-**Thinking you can go back.** In this preview you can't disable the gateway. You can roll back your firewall rules, but not the gateway itself.
+## Pitfalls
 
 **Group Policy.** If a GPO resets the WinINet or WinHTTP settings, the job fails. Pause that policy before you try again.
 
 **TLS inspection.** Just as with regular Arc servers, the gateway doesn't work with a proxy that breaks open TLS. Arrange the exception beforehand.
 
-**Not planning a maintenance window.** The documentation for this feature says nothing about reboots or downtime. That is not the same as a promise that there won't be any, so just plan a window.
+**Not planning a maintenance window.** The documentation for this feature says nothing about reboots or downtime. That doesn't mean there won't be any, so just plan a window.
 
-## Conclusion:
+## Conclusion
 
-For me this is the missing piece of the Arc gateway puzzle. Existing environments have the longest allowlists, and those were exactly the ones left out.
+This is what I was waiting for with the Arc gateway. Existing environments have the longest allowlists, but they couldn't use the gateway.
 
-Still, I wouldn't enable it on a production instance yet. It is in preview and there is no way back, and that combination is a poor fit for a platform your workloads run on. If you have a test or lab environment, start there.
+Still, I wouldn't enable it on a production instance yet. It is in preview and you can't go back. I wouldn't take that risk in production.
 
 My advice:
 

@@ -13,7 +13,7 @@ description: "Sinds Azure Local 2610 kun je de Azure Arc gateway ook aanzetten o
 
 In september schreef ik over de [Azure Arc gateway](/nl/blog/azure-arc-gateway/) en daar zat een vervelende beperking in. Voor Azure Local kon de gateway alleen bij een nieuwe deployment worden ingeschakeld. Had je al een instance draaien, dan had je pech: opnieuw uitrollen of leven met de lange allowlist.
 
-Die beperking is weg. Sinds Azure Local 2610, waarvan de eerste build op 22 oktober 2026 beschikbaar kwam, kun je de gateway ook achteraf aanzetten. Het is nog preview en er zit een addertje onder het gras: **je kunt het niet meer uitzetten**. In deze blog leg ik uit hoe het werkt, wat je vooraf regelt en waar het mis kan gaan. Ik baseer me daarbij op de documentatie van Microsoft.
+Sinds Azure Local 2610 kun je de gateway ook achteraf aanzetten. De eerste build daarvan kwam op 22 oktober 2026 beschikbaar. Het is nog preview en er zit een addertje onder het gras: **je kunt het niet meer uitzetten**. Ik baseer me in deze blog op de documentatie van Microsoft.
 
 ## Wat er precies verandert
 
@@ -25,7 +25,7 @@ Als je de gateway aanzet, start Azure een job die de hele instance omzet. Die jo
 * Past WinINet, WinHTTP en de lifecycle configuratie van de instance aan.
 * Controleert of de HTTPS-tunnel werkt.
 
-Bij losse Arc servers koppel je alleen de agent. Hier gaat het hele platform mee, en dat verklaart waarom dit langer op zich liet wachten.
+Bij losse Arc servers koppel je alleen de agent. Hier gaat het hele platform mee.
 
 Niet alles gaat door de tunnel. HTTP-verkeer wordt niet ondersteund en houdt zijn eigen route. HTTPS naar een adres dat de gateway niet toestaat, valt terug op je enterprise proxy of firewall.
 
@@ -101,7 +101,7 @@ Zie je die blauwe balk bovenaan? Daarin staat dat je de proxy configuratie van j
 
 ## Controleren of het werkt
 
-Een groene job is een goed begin, maar controleer het ook op de machines zelf. Draai dit op elke node in een PowerShell sessie als administrator:
+Is de job groen? Controleer het dan ook op de machines zelf. Draai dit op elke node in een PowerShell sessie als administrator:
 
 ```powershell
 azcmagent show
@@ -137,11 +137,11 @@ Bestaande AKS clusters krijgen de nieuwe proxy instellingen **niet** automatisch
 
 Microsoft raadt aan om de clusters te verwijderen en opnieuw aan te maken. Kan dat niet, dan is er een workaround waarbij je de node pool opschaalt, de oude nodes markeert voor verwijdering en weer terugschaalt. Die werkt alleen de worker nodes bij: de control plane houdt de oude proxy configuratie. Test dit dus eerst buiten productie.
 
-Nog iets om mee te wegen: de Arc gateway voor AKS op Azure Local is zelf ook nog preview. Voor de infrastructuur en voor Azure Local VM's is de gateway wel GA, alleen het achteraf aanzetten niet.
+De Arc gateway voor AKS op Azure Local is zelf ook nog preview. Voor de infrastructuur en voor Azure Local VM's is de gateway wel GA, alleen het achteraf aanzetten niet.
 
 ## De allowlist opruimen
 
-Hier doe je het uiteindelijk voor, maar doe het rustig aan. Deze adressen moeten sowieso open blijven:
+Nu kun je de firewall opruimen. Doe dat in stappen. Deze adressen moeten sowieso open blijven:
 
 | Endpoint | Doel |
 | --- | --- |
@@ -155,7 +155,7 @@ Hier doe je het uiteindelijk voor, maar doe het rustig aan. Deze adressen moeten
 | `<storageaccount>.blob.core.windows.net` | Cloud witness |
 | CRL en OCSP adressen | Certificaatcontrole, via HTTP |
 
-De portal heeft het over "only 7 endpoints required", maar voor Azure Local is de lijst dus langer. Neem dat mee in het gesprek met je netwerkteam.
+De portal heeft het over "only 7 endpoints required", maar voor Azure Local zijn het er meer. Geef je netwerkteam dus deze lijst.
 
 Zo pak je het opruimen aan:
 
@@ -185,8 +185,6 @@ Let op: De lijst geldt voor **alles** wat aan die gateway hangt, dus ook voor je
 
 ## Valkuilen
 
-**Denken dat je terug kunt.** In deze preview kun je de gateway niet uitschakelen. Een rollback van je firewall regels kan wel, een rollback van de gateway zelf niet.
-
 **Group Policy.** Zet een GPO de WinINet of WinHTTP instellingen terug, dan mislukt de job. Pauzeer die policy voordat je het opnieuw probeert.
 
 **TLS inspectie.** Net als bij gewone Arc servers werkt de gateway niet met een proxy die TLS openbreekt. Regel de uitzondering vooraf.
@@ -197,7 +195,7 @@ Let op: De lijst geldt voor **alles** wat aan die gateway hangt, dus ook voor je
 
 Hier zat ik op te wachten bij de Arc gateway. Bestaande omgevingen hebben de langste allowlists, maar konden de gateway niet gebruiken.
 
-Toch zou ik het nu nog niet op een productie instance aanzetten. Het is preview en er is geen weg terug, en die combinatie past slecht bij een platform waar je workloads op draaien.
+Toch zou ik het nu nog niet op een productie instance aanzetten. Het is preview en je kunt niet terug. Dat risico zou ik in productie niet nemen.
 
 Mijn advies:
 
